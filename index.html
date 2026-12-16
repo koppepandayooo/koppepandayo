@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<title>こっぺぱんだよ | koppepandayo</title>
+<meta name="description" content="こっぺぱんだよ（略してこっぺぱん、さらに略してこっぺ）の自己紹介。VALORANTプレミアチーム「多摩地区心霊探索班 #多摩心」、いろんなゲーム、心霊スポット、作ったもの。">
+<link rel="icon" href="assets/koppecat.jpg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="こっぺぱんだよ | koppepandayo">
+<meta property="og:description" content="VALORANTプレミアチーム「多摩地区心霊探索班 #多摩心」。いろんなゲームと心霊スポットと、作ったもの。">
+<meta property="og:image" content="assets/koppecat.jpg">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#171225">
+<style>
+  :root{
+    color-scheme:light dark;
+    --ink:#241a12; --muted:#7a6a58; --bg:#fff6e9;
+    --surface:rgba(255,255,255,.86); --surface-soft:rgba(255,255,255,.65);
+    --border:rgba(255,255,255,.9); --fact-border:#f3dfc2; --fact-bg:#ffffff;
+    --bread:#e8a34c; --bread2:#c97b2d; --red:#ff4655; --ghost:#0f766e;
+    --shadow:0 24px 60px rgba(84,50,10,.16);
+    --glow1:#ffe3ae; --glow2:#ffd6dd; --glow3:#d9f6ef;
+  }
+  :root[data-theme="dark"]{
+      --ink:#f3ead9; --muted:#b3a58f; --bg:#12101a;
+      --surface:rgba(255,255,255,.07); --surface-soft:rgba(255,255,255,.05);
+      --border:rgba(255,255,255,.12); --fact-border:rgba(255,255,255,.14); --fact-bg:rgba(255,255,255,.06);
+      --bread2:#f0b35e; --ghost:#8ef2e4;
+      --shadow:0 24px 60px rgba(0,0,0,.45);
+      --glow1:#3a2a12; --glow2:#3d1626; --glow3:#12332e;
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){ 
+      --ink:#f3ead9; --muted:#b3a58f; --bg:#12101a;
+      --surface:rgba(255,255,255,.07); --surface-soft:rgba(255,255,255,.05);
+      --border:rgba(255,255,255,.12); --fact-border:rgba(255,255,255,.14); --fact-bg:rgba(255,255,255,.06);
+      --bread2:#f0b35e; --ghost:#8ef2e4;
+      --shadow:0 24px 60px rgba(0,0,0,.45);
+      --glow1:#3a2a12; --glow2:#3d1626; --glow3:#12332e;
+    }
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  img,iframe{max-width:100%}
+  p,h1,h2,h3{overflow-wrap:break-word}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Hiragino Maru Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;
+    color:var(--ink);line-height:1.75;overflow-x:hidden;background:var(--bg);
+    background-image:
+      radial-gradient(700px 420px at 12% -5%, var(--glow1) 0%, transparent 60%),
+      radial-gradient(760px 480px at 95% 8%, var(--glow2) 0%, transparent 58%),
+      radial-gradient(700px 520px at 50% 110%, var(--glow3) 0%, transparent 60%);
+    transition:background-color .3s ease,color .3s ease;
+  }
+  .blob{position:fixed;border-radius:50%;filter:blur(50px);opacity:.45;pointer-events:none;z-index:0}
+  .b1{width:340px;height:340px;background:#ffc46b;top:-90px;right:6%;animation:float 11s ease-in-out infinite}
+  .b2{width:280px;height:280px;background:#ff9db0;bottom:8%;left:-90px;animation:float 13s ease-in-out infinite reverse}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(26px)}}
+  #bg{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 20px 70px;position:relative;z-index:1}
+  header{display:flex;justify-content:space-between;align-items:center;padding:22px 2px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.06em}
+  .logo img{width:38px;height:38px;border-radius:13px;object-fit:cover;transform:rotate(-6deg);box-shadow:0 8px 20px rgba(0,0,0,.25)}
+  nav{display:flex;gap:6px;background:var(--surface-soft);backdrop-filter:blur(10px);border:1px solid var(--border);padding:6px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.12)}
+  nav a{color:var(--muted);text-decoration:none;font-weight:800;font-size:.88rem;padding:7px 15px;border-radius:999px}
+  nav a:hover{background:var(--ink);color:var(--bg)}
+  .theme-btn{border:1px solid var(--border);background:var(--surface-soft);color:var(--ink);font:inherit;font-weight:900;font-size:.85rem;padding:9px 15px;border-radius:999px;cursor:pointer;backdrop-filter:blur(10px)}
+  .theme-btn:hover{transform:translateY(-1px)}
+  .copy-btn{border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;font:inherit;font-weight:900;font-size:.85rem;padding:5px 14px;border-radius:999px;cursor:pointer;margin-left:10px;vertical-align:middle}
+  .copy-btn:hover{background:rgba(255,255,255,.22)}
+  .pop{position:fixed;pointer-events:none;font-size:1.6rem;z-index:50;animation:popfly 1.1s ease-out forwards}
+  @keyframes popfly{to{transform:translate(var(--dx),-130px) rotate(var(--rot));opacity:0}}
+  .avatar{cursor:pointer}
+  .hero{display:grid;grid-template-columns:1.25fr .75fr;gap:26px;align-items:stretch;margin-top:26px}
+  .hero-main{background:var(--surface);border:1px solid var(--border);border-radius:34px;padding:44px 42px;box-shadow:var(--shadow);position:relative;overflow:hidden;backdrop-filter:blur(12px)}
+  @keyframes bob{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-10px) rotate(5deg)}}
+  .hello{display:inline-flex;align-items:center;gap:8px;background:var(--fact-bg);border:1px solid var(--fact-border);color:var(--bread2);font-weight:900;font-size:.82rem;padding:6px 14px;border-radius:999px}
+  .hello i{width:8px;height:8px;border-radius:50%;background:#39d98a;display:block;box-shadow:0 0 0 5px rgba(57,217,138,.18)}
+  h1{font-size:clamp(2.2rem,6vw,3.4rem);line-height:1.15;font-weight:900;margin:6px 0 8px}
+  h1 .accent{background:linear-gradient(90deg,var(--bread),var(--red));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .name-chain{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin:18px 0;font-weight:900}
+  .name-chain .n{background:var(--ink);color:var(--bg);padding:7px 16px;border-radius:999px}
+  .name-chain .n.soft{background:var(--fact-bg);color:var(--ink);border:2px dashed var(--fact-border)}
+  .name-chain .arrow{color:var(--bread2)}
+  .lead{color:var(--muted);max-width:560px}
+  .lead strong{color:var(--ink)}
+  .facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+  .fact{background:var(--fact-bg);border:1px solid var(--fact-border);border-radius:16px;padding:10px 16px;font-size:.9rem}
+  .fact b{display:block;font-size:.72rem;letter-spacing:.14em;color:var(--bread2)}
+  .mascot-card{border-radius:34px;padding:30px;color:#fff;position:relative;overflow:hidden;box-shadow:var(--shadow);background:radial-gradient(420px 300px at 80% -10%,rgba(142,242,228,.45),transparent 60%),linear-gradient(165deg,#2b2144,#171225 65%);display:flex;flex-direction:column;justify-content:center}
+  .avatar{width:200px;height:200px;object-fit:cover;border-radius:50%;display:block;margin:10px auto 14px;border:6px solid rgba(255,255,255,.85);box-shadow:0 22px 40px rgba(0,0,0,.45)}
+  .about-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:16px}
+  .profile-list{display:grid;gap:0}
+  .profile-list div{display:flex;gap:16px;padding:11px 0;border-bottom:1px dashed var(--fact-border)}
+  .profile-list div:last-child{border-bottom:0}
+  .profile-list dt{flex:none;width:104px;font-weight:900;color:var(--bread2)}
+  .profile-list dd{color:var(--muted)}
+  .log-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  @media (max-width:760px){.log-grid{grid-template-columns:1fr}}
+  .blog-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:16px}
+  .log-card .meta,.blog-card time{color:var(--bread2);font-weight:900;font-size:.82rem;letter-spacing:.08em}
+  .log-card{overflow:hidden;padding:0;display:flex;align-items:stretch}
+  .log-card img{width:170px;flex:none;object-fit:cover;display:block}
+  .log-card .body{padding:14px 16px;min-width:0}
+  @media (max-width:520px){.log-card img{width:118px}}
+  .log-card h3{line-height:1.4}
+  .log-card p{font-size:.9rem;line-height:1.55;margin-top:4px}
+  .wishlist{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+  @media (max-width:860px){.wishlist{grid-template-columns:1fr}}
+  .wishlist ul{list-style:none;color:var(--muted);font-size:.94rem;line-height:1.9}
+  .log-card a{color:var(--bread2);font-weight:900;text-decoration:none}
+  .scare{letter-spacing:.18em}
+  .blog-card{display:block;text-decoration:none;color:var(--ink)}
+  .blog-card h3{margin:7px 0;line-height:1.5}
+  .blog-card p{color:var(--muted);font-size:.92rem}
+  @media (max-width:860px){.about-grid{grid-template-columns:1fr}} 
+  .mascot-card h2{font-size:1.45rem;text-align:center}
+  .mascot-card p{text-align:center;color:#cfc7e8;font-size:.93rem}
+  .status{margin-top:20px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:14px 18px;display:flex;justify-content:space-between;font-size:.9rem}
+  .status b{color:#8ef2e4}
+  .marquee{margin:30px -20px 0;overflow:hidden;transform:rotate(-1.2deg)}
+  .marquee div{display:flex;gap:34px;width:max-content;background:var(--ink);color:var(--bg);font-weight:900;letter-spacing:.14em;padding:11px 20px;animation:scroll 26s linear infinite}
+  @keyframes scroll{to{transform:translateX(-50%)}}
+  section{margin-top:58px}
+  .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:20px;flex-wrap:wrap}
+  .sec-head h2{font-size:1.9rem;font-weight:900}
+  .sec-head span{color:var(--muted);font-weight:700;font-size:.92rem}
+  .team{border-radius:32px;padding:40px;color:#fff;position:relative;overflow:hidden;box-shadow:var(--shadow);background:radial-gradient(560px 320px at 92% -20%,rgba(255,70,85,.65),transparent 60%),radial-gradient(420px 300px at 0% 115%,rgba(142,242,228,.35),transparent 60%),linear-gradient(135deg,#241533,#120e20 70%)}
+  .team::after{content:"多摩心";position:absolute;right:8px;bottom:-58px;font-size:10rem;font-weight:900;color:rgba(255,255,255,.06)}
+  .team .label{color:#ffb3ba;font-weight:900;letter-spacing:.3em;font-size:.74rem}
+  .team h3{font-size:clamp(2.1rem,6vw,3.6rem);line-height:1.2;margin:10px 0 6px}
+  .tag{display:inline-block;background:var(--red);font-weight:900;padding:4px 18px;border-radius:999px;transform:rotate(-2deg);box-shadow:0 10px 24px rgba(255,70,85,.45)}
+  .team p{color:#ddd6f2;max-width:620px;margin-top:18px;position:relative;z-index:1}
+  .members{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px;margin-top:26px;position:relative;z-index:1}
+  .member{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:22px;padding:20px}
+  .member .face{font-size:2.2rem;line-height:1}
+  .member img.face{width:54px;height:54px;border-radius:50%;object-fit:cover}
+  .member b{display:block;font-size:1.12rem;margin-top:10px}
+  .member small{color:#cfc7e8}
+  .member.open{border-style:dashed;display:grid;place-items:center;text-align:center;color:#cfc7e8;min-height:150px}
+  .quiz-opts{display:grid;gap:10px;margin-top:16px}
+  .quiz-opts button{font:inherit;font-weight:800;text-align:left;background:var(--fact-bg);color:var(--ink);border:1px solid var(--fact-border);border-radius:16px;padding:13px 18px;cursor:pointer}
+  .quiz-opts button:hover{transform:translateY(-2px)}
+  .quiz-result{font-size:1.35rem;font-weight:900;margin:10px 0}
+  .bento{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:26px;padding:26px;box-shadow:0 16px 40px rgba(0,0,0,.10);transition:transform .25s ease;backdrop-filter:blur(10px)}
+  .card:hover{transform:translateY(-5px) rotate(-.4deg)}
+  .card.big{grid-column:span 2}
+  .card .icon{width:52px;height:52px;border-radius:17px;display:grid;place-items:center;font-size:1.55rem;margin-bottom:14px;background:linear-gradient(145deg,#ffe7bd,#ffd08a)}
+  .card:nth-child(2) .icon{background:linear-gradient(145deg,#ffd6dd,#ffb3c0)}
+  .card:nth-child(3) .icon{background:linear-gradient(145deg,#c9f5ec,#93e8d8)}
+  .card:nth-child(4) .icon{background:linear-gradient(145deg,#e2dcff,#c3b8ff)}
+  .card h3{margin-bottom:7px}
+  .card p{color:var(--muted);font-size:.94rem}
+  .note{margin-top:14px;font-size:.85rem;color:var(--muted)}
+  .projects{display:grid;gap:16px}
+  .project{display:grid;grid-template-columns:1.05fr .95fr;overflow:hidden;padding:0}
+  .project:hover{transform:translateY(-4px)}
+  .project img.shot{width:100%;height:100%;min-height:240px;object-fit:cover;display:block}
+  .project-body{padding:28px}
+  .project-head{display:flex;align-items:center;gap:13px;margin-bottom:10px}
+  .project-head img{width:46px;height:46px;border-radius:13px;object-fit:cover}
+  .project-body p{color:var(--muted);font-size:.94rem}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+  .tags span{font-size:.78rem;font-weight:900;border:1px solid var(--fact-border);background:var(--fact-bg);padding:4px 11px;border-radius:999px}
+  .project a{color:var(--bread2);font-weight:900;text-decoration:none;margin-right:18px}
+  .project.plain{grid-template-columns:1fr}
+  .latest{display:grid;grid-template-columns:1.25fr .75fr;gap:16px}
+  .video{overflow:hidden;padding:0}
+  .video iframe{width:100%;aspect-ratio:16/9;border:0;display:block}
+  .medal{display:block;text-decoration:none;color:var(--ink);overflow:hidden;padding:0}
+  .medal img{width:100%;height:190px;object-fit:cover;display:block}
+  .medal div{padding:20px 22px}
+  .medal b{color:var(--bread2);font-size:.82rem;letter-spacing:.1em}
+  .links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+  .link-card{display:flex;align-items:center;gap:14px;min-width:0;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--border);border-radius:24px;padding:18px 20px;box-shadow:0 16px 40px rgba(0,0,0,.10);transition:transform .25s ease}
+  .link-card>span:nth-child(2){min-width:0;flex:1}
+  .link-card:hover{transform:translateY(-4px)}
+  .link-card .icon{width:50px;height:50px;flex:none;border-radius:16px;display:grid;place-items:center;font-size:1.35rem;background:var(--ink);color:var(--bg);font-weight:900}
+  .link-card.yt .icon{background:#ff0033;color:#fff}
+  .link-card.tw .icon{background:#9146ff;color:#fff}
+  .link-card.blog .icon{background:#2f7d6d;color:#fff}
+  .link-card b{display:block;line-height:1.35;overflow-wrap:anywhere}
+  .link-card small{display:block;color:var(--muted);font-size:.82rem;line-height:1.45;overflow-wrap:anywhere}
+  .link-card .go{flex:none;font-weight:900;color:var(--bread2)}
+  footer{margin-top:64px;text-align:center;color:var(--muted);font-size:.9rem}
+  .reveal{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.on{opacity:1;transform:none}
+  @media (max-width:860px){.hero,.latest{grid-template-columns:1fr}.bento{grid-template-columns:1fr 1fr}nav{display:none}.project{grid-template-columns:1fr}}
+  @media (max-width:520px){.bento{grid-template-columns:1fr}.card.big{grid-column:span 1}.hero-main,.team{padding:30px 24px}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="wrap">
+  <header>
+    <div class="logo"><img src="assets/koppecat.jpg" alt="">koppepandayo</div>
+    <div style="display:flex;gap:10px;align-items:center">
+      <nav><a href="#team">チーム</a><a href="#about">自己紹介</a><a href="#log">探索ログ</a><a href="#projects">作ったもの</a><a href="#blog">ブログ</a><a href="#links">リンク</a></nav>
+      <button class="theme-btn" id="themeBtn" type="button" title="テーマ切り替え">🌙 自動</button>
+    </div>
+  </header>
+
+  <div class="hero">
+    <div class="hero-main">
+      <h1>こっぺぱんだよ</h1>
+      <p style="color:var(--muted);margin-bottom:14px">略してこっぺぱん、さらに略してこっぺ。</p>
+      <p class="lead">こっぺぱんだよです。いろんなゲームをやってます。思いついたツールを作ったりもしてます。最近は心霊スポットにハマってます。昼間だけだけど。</p>
+    </div>
+    <div class="mascot-card">
+      <div>
+        <img class="avatar" src="assets/koppecat.jpg" alt="こっぺぱんのアイコン（猫）">
+        <p>アイコンはこの猫です。</p>
+      </div>
+    </div>
+  </div>
+
+  <section id="team" class="reveal">
+    <div class="team">
+      <p class="label">TEAM / ACTIVITY</p>
+      <h3>多摩地区心霊探索班</h3>
+      <span class="tag">#多摩心</span><button class="copy-btn" id="copyTag" type="button">タグをコピー</button>
+      <p>VALORANTのプレミアチームは作ったけど、まだ出てないです。この名前はゲーム全般と心霊スポット探索でも使ってます。</p>
+      <div class="members">
+        <div class="member"><img class="face" src="assets/koppecat.jpg" alt=""><b>こっぺぱんだよ</b><small>隊長（たぶん）／昼間担当</small></div>
+        <div class="member"><div class="face">🍦</div><b>しゅうくりーむ</b><small>弟／隊員</small></div>
+        <div class="member open"><div><div class="face">👻</div><b>参加者募集中</b><small>チーム参加者、待ってます</small></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="quiz" class="reveal">
+    <div class="sec-head"><h2>入隊診断</h2><span>あなたは探索班で何担当？</span></div>
+    <div class="card" id="quizBox"></div>
+  </section>
+
+  <section id="about" class="reveal">
+    <div class="sec-head"><h2>自己紹介</h2><span>もう少し詳しく</span></div>
+    <div class="about-grid">
+      <div class="card">
+        <p>こっぺぱんだよです。いろんなゲームをやってます。</p>
+        <p style="margin-top:12px;color:var(--muted)">思いついたツールや放置ゲームを作るのも好きです。YouTubeとブログは気が向いたときに更新してます。</p>
+        <p style="margin-top:12px;color:var(--muted)">最近は心霊スポットにハマってます。昼間だけだけど。</p>
+      </div>
+      <div class="card">
+        <dl class="profile-list">
+          <div><dt>名前</dt><dd>こっぺぱんだよ（koppepandayo）</dd></div>
+          <div><dt>名前の由来</dt><dd>Minecraftでつけて、気に入った名前</dd></div>
+          <div><dt>誕生日</dt><dd>7月23日</dd></div>
+          <div><dt>チーム</dt><dd>多摩地区心霊探索班 #多摩心</dd></div>
+          <div><dt>ゲーム</dt><dd>いろんなゲームをやってます</dd></div>
+          <div><dt>作るもの</dt><dd>Windowsツール、放置ゲーム、ナビアプリ</dd></div>
+          <div><dt>最近</dt><dd>心霊スポットにハマり中</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section id="partners" class="reveal">
+    <div class="sec-head"><h2>相棒</h2><span>AIの力をかなり使ってます</span></div>
+    <p style="color:var(--muted);max-width:680px;margin-bottom:18px">このページだけじゃなく、作るものも調べものも日常のことも、だいたいAIに手伝ってもらってます。</p>
+    <div class="links">
+      <a class="link-card" href="https://claude.ai" target="_blank" rel="noopener" style="padding:26px">
+        <span class="icon" style="background:#d97757;color:#fff">✦</span>
+        <span><b style="font-size:1.25rem">Claude</b><small>コーディングの相棒</small></span><span class="go">→</span>
+      </a>
+      <a class="link-card" href="https://muse.ai" target="_blank" rel="noopener" style="padding:26px">
+        <span class="icon" style="background:linear-gradient(145deg,#5b8cff,#9b5bff);color:#fff">✧</span>
+        <span><b style="font-size:1.25rem">Muse</b><small>日常と作業の相棒</small></span><span class="go">→</span>
+      </a>
+    </div>
+  </section>
+
+  <section id="log" class="reveal">
+    <div class="sec-head"><h2>探索ログ</h2><span>多摩地区心霊探索班の記録</span></div>
+    <div class="log-grid">
+      <article class="card log-card"><img src="assets/log-takiyama.jpg" alt="滝山城跡" loading="lazy"><div class="body"><p class="meta">2026/12/08</p><h3>滝山城跡</h3><p class="scare">👻👻</p><p>堀がすごかった。歴史があるんだなって思った。</p><p><a href="https://www.youtube.com/watch?v=G_02HBI_xII" target="_blank" rel="noopener">動画を見る ↗</a></p></div></article>
+      <article class="card log-card"><img src="assets/log-manchi.jpg" alt="旧満地トンネル" loading="lazy"><div class="body"><p class="meta">2026/11/11</p><h3>旧満地トンネル</h3><p class="scare">👻👻</p><p>電気がついてるし、自転車の人も普通に通ってた。</p><p><a href="https://www.youtube.com/watch?v=5NX8xGmsNj0" target="_blank" rel="noopener">動画を見る ↗</a></p></div></article>
+      <article class="card log-card"><img src="assets/log-komine-park.jpg" alt="小峰公園" loading="lazy"><div class="body"><p class="meta">2026/11/03</p><h3>小峰公園</h3><p class="scare">👻</p><p>神社だけ見に行ったけど特に何にもなし。町の眺めは最高だった。</p></div></article>
+      <article class="card log-card"><img src="assets/log-komine-morning.jpg" alt="午前中の旧小峰トンネル" loading="lazy"><div class="body"><p class="meta">2026/11/03</p><h3>旧小峰トンネル（午前中）</h3><p class="scare">👻👻</p><p>隊員のしゅうくりーむも一緒に行ったから、あんまり怖くなかった。</p></div></article>
+      <article class="card log-card"><img src="assets/log-ryohoku-road.jpg" alt="陵北大橋の道と標識" loading="lazy"><div class="body"><p class="meta">2026/10/23</p><h3>陵北大橋</h3><p class="scare">👻👻</p><p>ただの橋だけど、高かったし結構デカかった。</p></div></article>
+      <article class="card log-card"><img src="assets/log-hachioji-falls.jpg" alt="御主殿の滝" loading="lazy"><div class="body"><p class="meta">2026/10/23</p><h3>八王子城跡・御主殿の滝</h3><p class="scare">👻👻👻</p><p>歴史がある場所だなと思った。怖くはないけど、滝の話を聞くと少し怖い。</p><p><a href="https://www.youtube.com/watch?v=RwZikj4QVvE" target="_blank" rel="noopener">動画を見る ↗</a></p></div></article>
+      <article class="card log-card"><img src="assets/log-doryodo-hall.jpg" alt="道了堂跡のお堂の跡" loading="lazy"><div class="body"><p class="meta">2026/10/19</p><h3>道了堂跡</h3><p class="scare">👻👻👻</p><p>お地蔵さんとか碑が立ってて不気味だった。片倉駅から歩いたから足が痛かった。</p><p><a href="https://www.youtube.com/watch?v=26Usjsk75Cc" target="_blank" rel="noopener">動画を見る ↗</a></p></div></article>
+      <article class="card log-card"><img src="assets/log-komine.jpg" alt="旧小峰トンネル" loading="lazy"><div class="body"><p class="meta">2026/10/08</p><h3>旧小峰トンネル</h3><p class="scare">👻👻👻</p><p>電気がついてないところはちょっと怖いけど、あんまかな。</p><p><a href="https://www.youtube.com/watch?v=nQXliMoGXu8" target="_blank" rel="noopener">動画を見る ↗</a></p></div></article>
+      <article class="card log-card"><img src="assets/log-denwabox.jpg" alt="H市の電話ボックス" loading="lazy"><div class="body"><p class="meta">2026/10/03</p><h3>H市の電話ボックス</h3><p class="scare">👻👻👻</p><p>初めて夜（19時くらい）に行った。ボイスチャットしながらだし明かりもあって、怖くなかった。</p><p><a href="https://www.youtube.com/watch?v=X7wXGxdBt5w" target="_blank" rel="noopener">動画を見る ↗</a></p></div></article>
+      <article class="card log-card"><img src="assets/log-fukiage-oldold.jpg" alt="旧旧吹上トンネル" loading="lazy"><div class="body"><p class="meta">2026/10/02</p><h3>旧旧吹上トンネル</h3><p class="scare">👻👻👻</p><p>鉄板で不気味だった。</p></div></article>
+      <article class="card log-card"><img src="assets/log-fukiage-old.jpg" alt="旧吹上トンネル" loading="lazy"><div class="body"><p class="meta">2026/10/02</p><h3>旧吹上トンネル</h3><p class="scare">👻👻👻👻</p><p>電気がついてない区間で寒気がした。初めて行った心霊スポットだけど、ちょっとこわめだった。</p><p><a href="https://www.youtube.com/watch?v=TKJ_ddlwKFY" target="_blank" rel="noopener">動画を見る ↗</a></p></div></article>
+      <article class="card log-card"><img src="assets/log-fukiage-new.jpg" alt="新吹上トンネル" loading="lazy"><div class="body"><p class="meta">2026/10/02</p><h3>新吹上トンネル</h3><p class="scare">👻👻</p><p>通る車が多かった。</p></div></article>
+    </div>
+    <div class="wishlist">
+      <div class="card"><h3>👻 次に行きたい（多摩地区周辺）</h3><p style="color:var(--muted);margin:6px 0 8px">八王子の心霊スポット制覇も目標。</p><ul><li>真の道</li><li>旧吹上トンネル（もう一回）</li><li>旧小峰トンネル（夜にまた）</li><li>弐分方町の切り通し</li><li>旧相武病院</li><li>旧上川病院</li><li>奥多摩周辺</li><li>埼玉の近めのらへん</li></ul></div>
+      <div class="card"><h3>👻 次に行きたい（多摩地区以外）</h3><ul><li>旧岩淵水門</li><li>虹の大橋</li><li>やまびこ大橋</li><li>ホテルローヤル</li><li>勝瀬橋</li><li>ホテルアイネイン相模湖</li><li>ホテルサンヒルズ相模湖</li></ul></div>
+    </div>
+    <p class="note">探索のルール：立入禁止場所には入らない。近隣に迷惑をかけない。危ないと感じたらすぐ帰る。怖さより安全が先。</p>
+  </section>
+
+  <section id="projects" class="reveal">
+    <div class="sec-head"><h2>作ったもの</h2><span>プロジェクト</span></div>
+    <div class="projects">
+      <article class="card project plain">
+        <div class="project-body">
+          <div class="project-head"><span style="font-size:2rem">👻</span><h3>心霊スポット放置記</h3></div>
+          <p>銀髪の探検家ゆらが心霊スポットを巡る、ドット絵の放置ゲーム。心霊スポット好きが高じて作りました。</p>
+          <div class="tags"><span>JavaScript</span><span>放置ゲーム</span><span>ドット絵</span></div>
+          <a href="https://github.com/koppepandayooo/shinrei-spot-houchiki" target="_blank" rel="noopener">Repository ↗</a>
+        </div>
+      </article>
+      <article class="card project plain">
+        <div class="project-body">
+          <div class="project-head"><span style="font-size:2rem">🐾</span><h3>NekoNoTe</h3></div>
+          <p>ゲーマー向けの便利ツールをまとめたWindowsアプリ。</p>
+          <div class="tags"><span>C#</span><span>Windows</span><span>ツール</span></div>
+          <a href="https://github.com/koppepandayooo/NekoNoTe" target="_blank" rel="noopener">Repository ↗</a>
+        </div>
+      </article>
+      <article class="card project plain">
+        <div class="project-body">
+          <div class="project-head"><span style="font-size:2rem">🔊</span><h3>SB</h3></div>
+          <p>Windows向けサウンドボード。グローバルホットキー、マウスホイールでの音声選択、ドラッグ＆ドロップに対応。</p>
+          <div class="tags"><span>C#</span><span>Windows</span><span>サウンドボード</span></div>
+          <a href="https://github.com/koppepandayooo/SB" target="_blank" rel="noopener">Repository ↗</a>
+        </div>
+      </article>
+      <article class="card project plain">
+        <div class="project-body">
+          <div class="project-head"><span style="font-size:2rem">🛵</span><h3>こっぺナビ</h3></div>
+          <p>原付向けのルート検索・ナビ。二段階右折や大通り回避、原付→徒歩の切り替え、GPX出力に対応。</p>
+          <div class="tags"><span>JavaScript</span><span>ナビ</span><span>原付</span></div>
+          <a href="https://github.com/koppepandayooo/koppe-navigator" target="_blank" rel="noopener">Repository ↗</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="latest" class="reveal">
+    <div class="sec-head"><h2>最新動画</h2><span>YouTube</span></div>
+    <div>
+      <div class="card video">
+        <iframe src="https://www.youtube.com/embed/videoseries?list=UUlOQXFSjRMjLv9eOfkjfYXg" title="最新のYouTube動画" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        <p style="padding:14px 20px"><a href="https://www.youtube.com/@koppepandayooo" target="_blank" rel="noopener" style="color:var(--bread2);font-weight:900;text-decoration:none">再生できない場合はYouTubeで見る ↗</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="blog" class="reveal">
+    <div class="sec-head"><h2>ブログ最新記事</h2><span>はてなブログ</span></div>
+    <div class="blog-grid" id="blogPosts">
+      <a class="card blog-card" href="https://koppepandayo.hatenablog.com/" target="_blank" rel="noopener">
+        <time>LOADING</time><h3>記事を読み込み中…</h3><p>表示されない場合は、ここからブログを開いてください。</p>
+      </a>
+    </div>
+  </section>
+
+  <section id="links" class="reveal">
+    <div class="sec-head"><h2>リンク</h2><span>見に来てね</span></div>
+    <div class="links">
+      <a class="link-card yt" href="https://www.youtube.com/@koppepandayooo" target="_blank" rel="noopener"><span class="icon">▶</span><span><b>YouTube</b><small>@koppepandayooo</small></span><span class="go">→</span></a>
+      <a class="link-card" href="https://x.com/koppepandayooo" target="_blank" rel="noopener"><span class="icon">𝕏</span><span><b>X</b><small>@koppepandayooo</small></span><span class="go">→</span></a>
+      <a class="link-card tw" href="https://www.twitch.tv/koppepandayooo" target="_blank" rel="noopener"><span class="icon">◉</span><span><b>Twitch</b><small>koppepandayooo</small></span><span class="go">→</span></a>
+      <a class="link-card" href="https://medal.tv/u/koppepandayo" target="_blank" rel="noopener"><span class="icon">★</span><span><b>Medal.tv</b><small>VALORANTクリップ</small></span><span class="go">→</span></a>
+      <a class="link-card" href="https://github.com/koppepandayooo" target="_blank" rel="noopener"><span class="icon">🐙</span><span><b>GitHub</b><small>@koppepandayooo</small></span><span class="go">→</span></a>
+      <a class="link-card blog" href="https://koppepandayo.hatenablog.com/" target="_blank" rel="noopener"><span class="icon">✎</span><span><b>はてなブログ</b><small>ブログ記事はこちら</small></span><span class="go">→</span></a>
+    </div>
+  </section>
+
+  <footer>© <span id="year"></span> こっぺぱんだよ ／ 多摩地区心霊探索班 #多摩心</footer>
+</div>
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  const io = new IntersectionObserver((entries)=>{
+    for(const e of entries) if(e.isIntersecting) e.target.classList.add('on');
+  },{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  // テーマ切り替え（自動 → ダーク → ライト）
+  const themeBtn = document.getElementById('themeBtn');
+  const modes = [['auto','🌙 自動'],['dark','🌙 ダーク'],['light','☀️ ライト']];
+  let mode = localStorage.getItem('koppe-theme') || 'auto';
+  function applyTheme(){
+    if(mode === 'auto') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.dataset.theme = mode;
+    themeBtn.textContent = modes.find(m=>m[0]===mode)[1];
+    localStorage.setItem('koppe-theme', mode);
+  }
+  themeBtn.addEventListener('click', ()=>{
+    mode = modes[(modes.findIndex(m=>m[0]===mode)+1) % modes.length][0];
+    applyTheme();
+  });
+  applyTheme();
+
+  // チームタグのコピー
+  const copyBtn = document.getElementById('copyTag');
+  copyBtn.addEventListener('click', async ()=>{
+    try{ await navigator.clipboard.writeText('#多摩心'); copyBtn.textContent = 'コピーした！'; }
+    catch(e){ copyBtn.textContent = '#多摩心'; }
+    setTimeout(()=>copyBtn.textContent = 'タグをコピー', 1600);
+  });
+
+  // アイコンをクリックすると👻と🍞が飛ぶ
+  document.querySelector('.avatar').addEventListener('click', (e)=>{
+    for(let i=0;i<10;i++){
+      const s = document.createElement('span');
+      s.className = 'pop';
+      s.textContent = Math.random() < .5 ? '👻' : '🥖'; 
+      s.style.left = e.clientX + 'px';
+      s.style.top = e.clientY + 'px';
+      s.style.setProperty('--dx', (Math.random()*220-110) + 'px');
+      s.style.setProperty('--rot', (Math.random()*160-80) + 'deg');
+      document.body.appendChild(s);
+      setTimeout(()=>s.remove(), 1150);
+    }
+  });
+
+  // 背景：ゆっくり流れる光と、たまに👻🍞🐾
+  (()=>{
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const cv = document.getElementById('bg'), ctx = cv.getContext('2d');
+    let W, H, parts = [];
+    const emojis = ['👻','🥖','🐾']; // 🍞は食パンなので、細長い🥖で代用
+    function resize(){
+      W = cv.width = innerWidth; H = cv.height = innerHeight;
+      parts = [];
+      for(let i=0;i<55;i++) parts.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2+0.6,s:Math.random()*0.25+0.08,drift:Math.random()*0.4-0.2,hue:Math.random()<0.6?'142,242,228':'240,179,94',a:Math.random()*0.5+0.2});
+      for(let i=0;i<7;i++) parts.push({emoji:emojis[i%3],x:Math.random()*W,y:Math.random()*H,r:16+Math.random()*14,s:Math.random()*0.18+0.07,drift:Math.random()*0.3-0.15,a:0.16});
+    }
+    function tick(){
+      ctx.clearRect(0,0,W,H);
+      for(const p of parts){
+        p.y -= p.s; p.x += p.drift + Math.sin((p.y+p.r*40)/90)*0.15;
+        if(p.y < -40){ p.y = H+40; p.x = Math.random()*W; }
+        if(p.x < -40) p.x = W+40; if(p.x > W+40) p.x = -40;
+        if(p.emoji){
+          ctx.globalAlpha = p.a; ctx.font = p.r+'px sans-serif';
+          ctx.fillText(p.emoji, p.x, p.y);
+        }else{
+          ctx.globalAlpha = p.a; ctx.fillStyle = 'rgb('+p.hue+')';
+          ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,7); ctx.fill();
+        }
+      }
+      ctx.globalAlpha = 1;
+      requestAnimationFrame(tick);
+    }
+    addEventListener('resize', resize);
+    resize(); tick();
+  })();
+
+  // 入隊診断
+  (()=>{
+    const box = document.getElementById('quizBox');
+    const qs = [
+      ['心霊スポットに行くなら、いつがいい？',['昼間なら行ける','夕方までなら','夜でも行ける']],
+      ['変な音がしたらどうする？',['すぐ帰る','様子を見る','音のほうへ行く']],
+      ['探索での役割は？',['記録・撮影','道案内','先頭を歩く']],
+      ['ゲームではどんな立ち回り？',['サポート寄り','バランス型','エントリー']]
+    ];
+    const roles = [
+      [2,'記録係（家から応援）','安全第一。探索班の記録と応援を頼んだ。'],
+      [4,'昼間探索員','こっぺぱんだよと同じ昼間担当。無理のない探索が一番。'],
+      [6,'先遣隊','頼もしい。でも危ないと感じたらすぐ帰るのが探索班のルール。'],
+      [99,'隊長候補','勇気がありすぎる。昼間の探索から始めよう。']
+    ];
+    let i = 0, score = 0;
+    function show(){
+      if(i >= qs.length){
+        const r = roles.find(r=>score<=r[0]);
+        box.innerHTML = '<p style="color:var(--muted)">診断結果</p><p class="quiz-result">👻 '+r[1]+'</p><p style="color:var(--muted)">'+r[2]+'</p><div class="quiz-opts"><button type="button" id="quizAgain">もう一度診断する</button></div>';
+        document.getElementById('quizAgain').addEventListener('click',()=>{i=0;score=0;show();});
+        return;
+      }
+      box.innerHTML = '<p style="color:var(--muted);font-weight:900">質問 '+(i+1)+' / '+qs.length+'</p><h3 style="margin-top:6px">'+qs[i][0]+'</h3><div class="quiz-opts">'+qs[i][1].map((a,j)=>'<button type="button" data-s="'+j+'">'+a+'</button>').join('')+'</div>';
+      box.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{score+=+b.dataset.s;i++;show();}));
+    }
+    show();
+  })();
+
+  // はてなブログの最新記事（RSS）
+  (async ()=>{
+    const box = document.getElementById('blogPosts');
+    const rss = 'https://koppepandayo.hatenablog.com/rss';
+    const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    function render(items){
+      if(!items.length) throw new Error('empty');
+      box.innerHTML = items.slice(0,3).map(it=>`
+        <a class="card blog-card" href="${esc(it.link)}" target="_blank" rel="noopener">
+          <time>${esc(it.date)}</time><h3>${esc(it.title)}</h3><p>${esc(it.desc)}</p>
+        </a>`).join('');
+    }
+    try{
+      const res = await fetch(rss);
+      if(!res.ok) throw new Error(res.status);
+      const xml = new DOMParser().parseFromString(await res.text(), 'text/xml');
+      render([...xml.querySelectorAll('item')].map(it=>({
+        title: it.querySelector('title')?.textContent || '無題',
+        link: it.querySelector('link')?.textContent || 'https://koppepandayo.hatenablog.com/',
+        date: new Date(it.querySelector('pubDate')?.textContent || '').toLocaleDateString('ja-JP'),
+        desc: (it.querySelector('description')?.textContent || '').replace(/<[^>]*>/g,'').slice(0,90) + '…'
+      })));
+    }catch(e1){
+      try{
+        const res = await fetch('https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(rss));
+        const data = await res.json();
+        render((data.items || []).map(it=>({
+          title: it.title || '無題', link: it.link,
+          date: new Date(it.pubDate).toLocaleDateString('ja-JP'),
+          desc: (it.description || '').replace(/<[^>]*>/g,'').slice(0,90) + '…'
+        })));
+      }catch(e2){
+        box.innerHTML = '<a class="card blog-card" href="https://koppepandayo.hatenablog.com/" target="_blank" rel="noopener"><time>BLOG</time><h3>ブログはこちら</h3><p>最新記事は、はてなブログで読めます。</p></a>';
+      }
+    }
+  })();
+</script>
+</body>
+</html>
