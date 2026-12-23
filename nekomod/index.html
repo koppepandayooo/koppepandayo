@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NekoMod</title>
+<link rel="icon" href="icon.png">
+<style>
+  :root { color-scheme: light dark; }
+  body { font-family: sans-serif; max-width: 640px; margin: 0 auto; padding: 48px 20px; line-height: 1.7; }
+  header { text-align: center; }
+  header img { width: 128px; height: 128px; }
+  h1 { margin: 12px 0 4px; }
+  .downloads { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin: 28px 0; }
+  .downloads a { display: inline-block; padding: 12px 24px; border-radius: 10px; background: #6e9e3e; color: #fff; text-decoration: none; font-weight: bold; }
+  .downloads a:hover { background: #5d8834; }
+  footer { margin-top: 48px; font-size: 0.9em; opacity: 0.7; text-align: center; }
+</style>
+</head>
+<body>
+<header>
+  <img src="icon.png" alt="NekoMod">
+  <h1>NekoMod</h1>
+  <p>Minecraft (Fabric) 向けの軽量なユーティリティModです。<br>ClickGUIとHUDエディタを備えています。チート系の機能は入っていません。</p>
+</header>
+
+<div class="downloads">
+  <a href="https://github.com/koppepandayooo/NekoMod/releases/download/v1.0.0/nekomod-1.0.0-26.4.jar">26.4 用をダウンロード</a>
+  <a href="https://github.com/koppepandayooo/NekoMod/releases/download/v1.0.0/nekomod-1.0.0-1.18.2.jar">1.18.2 用をダウンロード</a>
+</div>
+
+<h2>使い方</h2>
+<ol>
+  <li>Fabric LoaderとFabric APIを入れる</li>
+  <li>ダウンロードしたjarを <code>mods</code> フォルダに入れる</li>
+  <li>ゲーム内で <code>K</code> キーを押すとClickGUIが開く</li>
+  <li>モジュールを左クリックでON/OFF、右クリックで設定を開く</li>
+  <li>HUDの配置はHUDエディタでドラッグして変更できる</li>
+</ol>
+
+<h2>機能</h2>
+<ul>
+  <li>ClickGUI / HUDエディタ（ドラッグで配置変更）</li>
+  <li>HUD: Watermark、ArrayList、Keystrokes、ArmorHud、Information、Scoreboard、PlayerViewer</li>
+  <li>Render: Fullbright、Zoom、BlockHighlight、Ambience、NoRender、BreadCrumbs、PlayerModel、SkinChanger、Cape</li>
+  <li>Client: Interface、Chat、Notification、Font</li>
+  <li>アドオンで機能を追加できる</li>
+</ul>
+
+<footer>
+  <p><a href="https://github.com/koppepandayooo/NekoMod">GitHub</a> / GPL-3.0</p>
+</footer>
+</body>
+</html>
