@@ -196,7 +196,8 @@
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
 
   .log-card{position:relative}
-  .log-card img[data-gallery]{cursor:zoom-in}
+  .log-card img{cursor:zoom-in}
+  .log-card img:focus-visible{outline:3px solid var(--bread2);outline-offset:-3px}
   .photo-count{position:absolute;top:10px;right:10px;background:rgba(0,0,0,.62);color:#fff;font-size:.78rem;font-weight:800;padding:4px 10px;border-radius:999px;pointer-events:none}
   .lightbox{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;z-index:200;padding:18px}
   .lightbox.open{display:flex}
@@ -366,8 +367,8 @@
     <div class="sec-head"><h2>最新動画</h2><span>YouTube</span></div>
     <div>
       <div class="card video">
-        <iframe src="https://www.youtube.com/embed/videoseries?list=UUlOQXFSjRMjLv9eOfkjfYXg" title="最新のYouTube動画" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-        <p style="padding:14px 20px"><a href="https://www.youtube.com/@koppepandayooo" target="_blank" rel="noopener" style="color:var(--bread2);font-weight:900;text-decoration:none">再生できない場合はYouTubeで見る ↗</a></p>
+        <iframe src="https://www.youtube.com/embed/videoseries?list=UUlOQXFSjRMjLv9eOfkjfYXg&amp;origin=https%3A%2F%2Fkoppepandayooo.github.io&amp;widget_referrer=https%3A%2F%2Fkoppepandayooo.github.io%2Fkoppepandayo%2F" title="最新のYouTube動画" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        <p style="padding:14px 20px"><a href="https://www.youtube.com/@koppepandayooo/videos" target="_blank" rel="noopener" style="color:var(--bread2);font-weight:900;text-decoration:none">再生できない場合はYouTubeで見る ↗</a></p>
       </div>
     </div>
   </section>
@@ -599,17 +600,26 @@
     const lb=document.getElementById('lightbox'); if(!lb) return;
     const img=lb.querySelector('img'), cap=lb.querySelector('figcaption');
     let list=[], idx=0, title='';
-    const show=()=>{img.src=list[idx]; img.alt=title; cap.textContent=title+'　'+(idx+1)+' / '+list.length;};
+    const show=()=>{img.src=list[idx]; img.alt=title; cap.textContent=list.length>1?title+'　'+(idx+1)+' / '+list.length:title; lb.querySelector('.lb-prev').style.display=list.length>1?'':'none'; lb.querySelector('.lb-next').style.display=list.length>1?'':'none';};
     const open=(paths,t)=>{list=paths; idx=0; title=t; show(); lb.classList.add('open'); document.body.style.overflow='hidden';};
     const close=()=>{lb.classList.remove('open'); document.body.style.overflow='';};
     const move=d=>{idx=(idx+d+list.length)%list.length; show();};
-    document.querySelectorAll('.log-card img[data-gallery]').forEach(el=>{
+    document.querySelectorAll('.log-card img').forEach(el=>{
       const card=el.closest('.log-card');
+      const t=card.querySelector('h3')?.textContent||el.alt;
+      const paths=(el.dataset.gallery||el.getAttribute('src')).split('|');
       card.style.cursor='zoom-in';
+      el.tabIndex=0;
+      el.setAttribute('role','button');
+      el.setAttribute('aria-label',t+'の写真を拡大');
       card.addEventListener('click',e=>{
         if(e.target.closest('a'))return;
-        const t=card.querySelector('h3')?.textContent||el.alt;
-        open(el.dataset.gallery.split('|'),t);
+        open(paths,t);
+      });
+      el.addEventListener('keydown',e=>{
+        if(e.key!=='Enter'&&e.key!==' ')return;
+        e.preventDefault();
+        open(paths,t);
       });
     });
     lb.querySelector('.lb-close').addEventListener('click',close);
