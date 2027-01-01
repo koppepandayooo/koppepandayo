@@ -6,14 +6,22 @@
 <title>NekoMod</title>
 <link rel="icon" href="icon.png">
 <style>
-  :root { color-scheme: light dark; }
-  body { font-family: sans-serif; max-width: 640px; margin: 0 auto; padding: 48px 20px; line-height: 1.7; }
-  header { text-align: center; }
+  :root { color-scheme: light dark; --green: #6e9e3e; --green-dark: #5d8834; }
+  body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 48px 20px; line-height: 1.7; }
+  header { text-align: center; margin-bottom: 8px; }
   header img { width: 128px; height: 128px; }
   h1 { margin: 12px 0 4px; }
-  .downloads { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin: 28px 0; }
-  .downloads a { display: inline-block; padding: 12px 24px; border-radius: 10px; background: #6e9e3e; color: #fff; text-decoration: none; font-weight: bold; }
-  .downloads a:hover { background: #5d8834; }
+  h2 { margin-top: 40px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin: 20px 0; }
+  .card { border: 1px solid color-mix(in srgb, currentColor 25%, transparent); border-radius: 14px; padding: 20px; }
+  .card .mc { font-size: 1.4rem; font-weight: bold; }
+  .card .ver { opacity: 0.7; margin-bottom: 14px; }
+  .card a.dl { display: inline-block; padding: 12px 24px; border-radius: 10px; background: var(--green); color: #fff; text-decoration: none; font-weight: bold; }
+  .card a.dl:hover { background: var(--green-dark); }
+  .archive { opacity: 0.75; }
+  .archive .card { padding: 14px 20px; }
+  .archive .mc { font-size: 1.1rem; }
+  .archive a.dl { padding: 7px 16px; background: transparent; color: inherit; border: 1px solid color-mix(in srgb, currentColor 40%, transparent); }
   footer { margin-top: 48px; font-size: 0.9em; opacity: 0.7; text-align: center; }
 </style>
 </head>
@@ -24,10 +32,18 @@
   <p>Minecraft (Fabric) 向けの軽量なユーティリティModです。<br>ClickGUIとHUDエディタを備えています。チート系の機能は入っていません。</p>
 </header>
 
-<div class="downloads">
-  <a href="https://github.com/koppepandayooo/NekoMod/releases/download/v1.0.1/nekomod-1.0.1-fabric-26.4.1.jar">26.4.1 用をダウンロード</a>
-  <a href="https://github.com/koppepandayooo/NekoMod/releases/download/v1.0.1/nekomod-1.0.1-fabric-26.4.jar">26.4 用をダウンロード</a>
-  <a href="https://github.com/koppepandayooo/NekoMod/releases/download/v1.0.1/nekomod-1.0.1-fabric-1.18.2.jar">1.18.2 用をダウンロード</a>
+<h2>更新中</h2>
+<div class="cards">
+  <div class="card">
+    <div class="mc">Minecraft 26.4.1</div>
+    <div class="ver">NekoMod v1.0.1</div>
+    <a class="dl" href="https://github.com/koppepandayooo/NekoMod/releases/download/v1.0.1/nekomod-1.0.1-fabric-26.4.1.jar">ダウンロード</a>
+  </div>
+  <div class="card">
+    <div class="mc">Minecraft 1.18.2</div>
+    <div class="ver">NekoMod v1.0.1（整地サーバー向けモジュール入り）</div>
+    <a class="dl" href="https://github.com/koppepandayooo/NekoMod/releases/download/v1.0.1/nekomod-1.0.1-fabric-1.18.2.jar">ダウンロード</a>
+  </div>
 </div>
 
 <h2>使い方</h2>
@@ -45,8 +61,20 @@
   <li>HUD: Watermark、ArrayList、Keystrokes、ArmorHud、Information、Scoreboard、PlayerViewer</li>
   <li>Render: Fullbright、Zoom、BlockHighlight、Ambience、NoRender、BreadCrumbs、PlayerModel、SkinChanger、Cape</li>
   <li>Client: Interface、Chat、Notification、Font、DiscordRPC</li>
-  <li>アドオンで機能を追加できる</li>
+  <li>アドオンで機能を追加できる（<a href="https://github.com/koppepandayooo/NekoModAddonTemplate">テンプレート</a>）</li>
 </ul>
+
+<div class="archive">
+  <h2>アーカイブ</h2>
+  <p>更新は止まっていますが、そのバージョンでしか入れないサーバーやModがある場合用に置いています。</p>
+  <div class="cards">
+    <div class="card">
+      <div class="mc">Minecraft 26.4</div>
+      <div class="ver">NekoMod v1.0.1</div>
+      <a class="dl" href="https://github.com/koppepandayooo/NekoMod/releases/download/v1.0.1/nekomod-1.0.1-fabric-26.4.jar">ダウンロード</a>
+    </div>
+  </div>
+</div>
 
 <footer>
   <p><a href="https://github.com/koppepandayooo/NekoMod">GitHub</a> / GPL-3.0</p>
